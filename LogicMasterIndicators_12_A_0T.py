@@ -1,5 +1,25 @@
 # LogicMasterIndicators_A7.py
-#NO ES LA GRAN COSA PERO ZAFA BASTANTE SI LA SABÉS USAR.
+"""
+Prototype snapshot of the LogicMaster indicator module (series 12 A, iteration 0T).
+
+Scope & Context:
+- Historical prototype from ~6 months ago (the codebase has since iterated through
+  12 A..Z and subsequent sprints 12 b, 12 c, 12 d... up to 12 r), intended to
+  illustrate general architecture and logic rather than production-ready code.
+- Truncated subset of the full ~97-class library: omits ~40-50 proprietary classes
+  (such as trend kinematics/accelerations, linear regressions, probability dispersion,
+  and logarithmic angles) and includes hardcoded values and prototype trade-offs.
+
+Known Issues in This Snapshot (unfixed in this version):
+- Header/version mismatch: file is named LogicMasterIndicators_12_A_0T.py while an
+  older header notes A7.
+- Index/dtype alignment fallback in `_align_to_index`: fallback branch assumes
+  DataFrame column handling even when `Series` objects are passed, and can return an
+  empty structure on dtype mismatches.
+- Output key / signature consistency: multi-output classes (e.g., BollingerBands)
+  and wrapper decorators require strict alignment between `output_keys`, return
+  shapes, and error-fallback signatures across all indicator classes.
+"""
 # ==============================================================================
 # 0. DEPENDENCIAS EXTERNAS
 # ==============================================================================
