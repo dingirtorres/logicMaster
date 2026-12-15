@@ -1,5 +1,27 @@
 # calculus_manager.py
-#
+
+"""
+Prototype snapshot of CalculusManager (V1) — Indicator Calculation Worker Process.
+
+Scope & Context:
+- First-version prototype designed to validate IPC connections, warmup throttling,
+  and incremental tick-to-tensor flow in a standalone multiprocessing.Process
+  before scaling to worker pools or shared-memory (SHM) tensor views.
+- Isolates per-token calculation state (`_CalculusContext`) with a fixed-length
+  circular NumPy float64 tensor and dynamic column expansion.
+
+Known Issues in This Snapshot (unfixed in this version):
+- Serialization & tensor-growth overhead: `get_tensor_slice` converts slices
+  and NaN/timestamp padding into Python lists for Pipe transport, and
+  `_expand_tensor` uses `np.hstack` when new indicator keys appear after init.
+- V1 single-token focus & state coupling: V1 targets a single active token with
+  multi-token hooks, requiring careful coordination between `control_queue`
+  commands, `stop_event`, and `Pipe` tick/ACK traffic.
+- Coupling to LogicMaster attributes & partial reset: `_build_base_name_map`
+  relies on `active_indicators` / `output_keys` / `base_name` attributes, and
+  `reset()` clears tensor buffers/counters without resetting `LogicMaster` itself.
+"""
+
 # Motor de cálculo de indicadores técnicos de alta fidelidad.
 #
 # Responsabilidad única: ingesta, cómputo incremental y empaquetado
