@@ -1,5 +1,26 @@
 # warmup_pool_manager.py
-#
+"""
+Prototype snapshot of WarmupPoolManager — Parallel Indicator Warmup Manager.
+
+Scope & Context:
+- Parallel warmup prototype running as a PyQt6 QThread coordinator that spawns
+  child processes to precompute indicator tensors across multiple tokens and
+  hands results back to MainController via `pop_tensor()`.
+- Includes a canary calibration pass (`_calibrate_worker`) to estimate per-instance
+  RAM usage, Linux P-core detection + CPU affinity pinning, and raw-bytes tensor
+  transfer (`send_bytes`) after a small metadata packet.
+
+Known Issues in This Snapshot (unfixed in this version):
+- Dynamic module loading & Linux-specific assumptions: child workers load
+  `LogicMaster` dynamically via `importlib` (mutating `sys.modules`) and rely on
+  Linux sysfs / `os.sched_setaffinity` behavior.
+- Cache schema & multi-frame Pipe protocol sensitivity: tensor columns are
+  derived from `all_caches[0].keys()` and assume strict ordering across the
+  metadata dict and raw byte frames on the pipe.
+- Cross-concurrency teardown edge cases: combines Qt signals/threads with
+  `multiprocessing` queues/pipes and `psutil` memory checks, making partial
+  errors or early shutdown paths sensitive.
+"""
 # Gestor de warmup paralelo de indicadores.
 #
 # Responsabilidad única:
