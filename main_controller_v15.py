@@ -1,5 +1,25 @@
 # main_controller_v15.py
-#
+"""
+Prototype snapshot of MainController (v15) — Technical Analysis Pipeline Orchestrator.
+
+Scope & Context:
+- Historical/iterative prototype snapshot from earlier development stages (not a
+  hardened production release), illustrating how market data ingestion, async I/O,
+  warmup/calculus workers, presentation managers, and PyQt6 UI signals connect.
+- Contains prototype state flags, legacy compatibility imports, and hardcoded
+  defaults that evolved in subsequent iterations.
+
+Known Issues in This Snapshot (unfixed in this version):
+- State & flag sprawl: multiple lifecycle and sidecar/warmup state flags
+  (`_sidecar_preloaded`, `_partial_sidecar`, `_ready_tokens`, `_fully_ready_tokens`,
+  `_known_calculus_tokens`) require careful coordination across async, worker, and
+  Qt timer callbacks.
+- Legacy + new path coexistence: keeps legacy indicator rendering helpers alongside
+  newer presentation/mapping modules, increasing maintenance surface area.
+- Process & shutdown sensitivity: coordinates a daemon asyncio loop, multiprocessing
+  queues, QTimers, and `atexit` child cleanup (`_kill_children`), where teardown
+  ordering and partial-failure paths need strict defensive handling.
+"""
 # Orquestador del pipeline de análisis técnico.
 #
 # Responsabilidades:
