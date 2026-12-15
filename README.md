@@ -24,9 +24,6 @@ This module belongs to the `12 A` series (iteration `0T`), from a period when th
   - **Version label mismatch:** The file is named `LogicMasterIndicators_12_A_0T.py`, while an older header comment references `A7`.
   - **Index/dtype fallback risk:** `_align_to_index` includes a fallback path oriented toward DataFrame column handling even when `Series` inputs are passed, and can return an empty structure on incompatible dtypes.
   - **Output & decorator alignment:** Multi-output indicators and wrapper decorators require strict consistency between `output_keys`, returned shapes, and error-fallback signatures across all classes.
- 
-
-
 
 ## Pipeline Orchestrator (`main_controller_v15.py`)
 `MainController` (`v15`) is the PyQt6-based orchestrator coordinating data ingestion, indicator calculation/warmup, GEX/orderbook updates, and presentation/UI mediation.
@@ -39,7 +36,6 @@ This module belongs to the `12 A` series (iteration `0T`), from a period when th
   - **Multi-state flag complexity:** Several warmup, sidecar, token-readiness, and mode flags interact across threads, processes, and Qt timers, making edge-case transitions sensitive.
   - **Legacy & transition code:** Retains legacy rendering imports alongside newer indicator presentation modules and default configuration constants.
   - **Teardown & child-process handling:** Combines background `asyncio` execution, `multiprocessing` queues, Qt timers, and `atexit` child cleanup (`_kill_children`), leaving edge cases around abrupt stops or partial initialization.
- 
 
 ## Indicator Calculation Process (`calculus_manager.py`)
 `CalculusManager` (V1) runs as an independent `multiprocessing.Process` that isolates per-token indicator calculation state (`_CalculusContext`) and streams results back to `MainController`.
@@ -52,13 +48,8 @@ This module belongs to the `12 A` series (iteration `0T`), from a period when th
   - **V1 transport & allocation trade-offs:** Designed first to validate connectivity and message flow rather than maximize zero-copy throughput; `get_tensor_slice` builds Python lists with padding for `Pipe` transfer, and `_expand_tensor` reallocates via `np.hstack` when new keys arrive.
   - **Early multi-token & lifecycle scope:** V1 focuses on a single active token with multi-token hooks in place, and relies on disciplined ordering across `control_queue`, `stop_event`, and `Pipe` handling.
   - **Engine state coupling:** Relies on `LogicMaster` exposing `active_indicators` metadata, and `reset()` clears the circular tensor without resetting internal engine state.
-<img width="574" height="981" alt="Captura desde 2026-12-13 17-41-39" src="https://github.com/user-attachments/assets/88d0082a-bcca-4955-87a5-94ae0f1849e8" />
-<img width="574" height="981" alt="Captura desde 2026-12-13 17-41-39" src="https://github.com/user-attachments/assets/2539e48d-7ada-45b1-977c-167940f51eb3" />
 
-
-
-
-  ## Liquidity & Gamma UI Controller (`ui_controller.py`)
+## Liquidity & Gamma UI Controller (`ui_controller.py`)
 `UIController` mediates between `MainController` and the active liquidity/gamma visualization (`LiquidityContainer` in `FULL` mode or `LiquidityDistributionCanvas` in `LIGHT` mode).
 
 - **What is illustrated here:**
@@ -69,8 +60,8 @@ This module belongs to the `12 A` series (iteration `0T`), from a period when th
   - **Pragmatic widget coupling:** Designed first to get end-to-end canvas behavior working; `LIGHT` mode accesses underlying `ViewBox` instances and `_last_book_max` directly.
   - **Inline coercion & state resets:** `calculate_y_range` converts numeric fields inline without per-item error isolation, and range resets clear `_manual_zoom_active`.
   - **Hard process exit path:** Sentinel TTL expiration calls `os._exit(0)` to guarantee memory release, skipping normal Python teardown if reached.
- 
-- ## Parallel Warmup Manager (`warmup_pool_manager.py`)
+
+## Parallel Warmup Manager (`warmup_pool_manager.py`)
 `WarmupPoolManager` coordinates parallel historical indicator warmup across tokens using a `QThread` manager, worker processes, and raw-byte `Pipe` transfers (`send_bytes`) for `MainController`.
 
 - **What is illustrated here:**
@@ -81,22 +72,7 @@ This module belongs to the `12 A` series (iteration `0T`), from a period when th
   - **Dynamic imports & OS specificity:** Workers dynamically load `LogicMaster` via `importlib.util` and use Linux-specific core topology and affinity APIs.
   - **First-cache key inference & framing order:** Builds `output_keys` from `all_caches[0]` and relies on exact ordering between the metadata `send` and subsequent `send_bytes` frames.
   - **Hybrid thread/process lifecycle:** Coordinates Qt signals, standard/multiprocessing queues, and worker processes, requiring careful handling on errors or early stops.
- 
 
-  ## Research, Auditing & Simulation Tooling (Visuals & Ecosystem Context)
-Beyond the public prototype modules in this repository, the broader LogicMaster ecosystem includes dedicated PyQt6 desktop tools for pattern/directional analysis, indicator parity auditing, clustering, and portfolio simulation. Most of these standalone tools are kept private/local; selected screenshots are included to illustrate the analytical workflow.
-
-- **What these tools cover in the wider ecosystem:**
-  - **Directional & temporal pattern analysis:** Custom studies evaluating directional alignment, percentage movement, time offsets, and multi-mode comparison coefficients across labeled series.
-  - **Indicator auditing & stability checks:** Side-by-side comparison of indicator implementations/libraries and oscillator behavior to inspect numerical differences and lead/lag timing before committing changes.
-  - **Feature relevance, truncation & clustering:** Early-stage filtering/truncation (such as minimum directional move and pullback thresholds / Z-score filtering), statistical feature scoring, and trajectory clustering (`LogicMasterQuant`).
-  - **Strategy & portfolio evaluation:** Multi-strategy portfolio/position-sizing comparisons and run-level profile rankings (`backtesterGamma_8` and related simulation/metrics views).
-- **Repository boundary:**
-  - Screenshots are provided as visual context of the research and validation workflow; they do not imply that all underlying research apps or full production modules are published in this repository.<img width="1920" height="1080" alt="Captura desde 2026-12-12 05-08-43" src="https://github.com/user-attachments/assets/16ebd0a8-07ef-484b-bc92-d8b9236e78aa" />
-<img width="1920" height="1080" alt="Captura desde 2026-12-13 23-52-15" src="https://github.com/user-attachments/assets/78db0f1d-5cff-46a0-aac2-4224a1444877" />
-<img width="1920" height="1080" alt="Captura desde 2026-12-06 04-52-51" src="https://github.com/user-attachments/assets/767101fc-f1ca-40b5-ba1b-afd228c31456" />
-<img width="1920" height="1080" alt="Captura desde 2026-11-23 01-00-12" src="https://github.com/user-attachments/assets/ad3de68a-cf28-4fe9-ab20-d306464038a4" />
-<img width="1920" height="1080" alt="Captura desde 2026-11-22 11-17-45" src="https://github.com/user-attachments/assets/4a13b9e8-166b-47b8-b3ed-3c0b97efc0b0" />
 ## Research, Auditing & Simulation Tooling (Visuals & Ecosystem Context)
 Beyond the public prototype modules in this repository, the broader LogicMaster ecosystem includes dedicated PyQt6 desktop tools for pattern/directional analysis, indicator parity auditing, clustering, and portfolio simulation. Most of these standalone tools are kept private/local; selected screenshots are included to illustrate the analytical workflow.
 
@@ -107,3 +83,17 @@ Beyond the public prototype modules in this repository, the broader LogicMaster 
   - **Strategy & portfolio evaluation:** Multi-strategy portfolio/position-sizing comparisons and run-level profile rankings (`backtesterGamma_8` and related simulation/metrics views).
 - **Repository boundary:**
   - Screenshots are provided as visual context of the research and validation workflow; they do not imply that all underlying research apps or full production modules are published in this repository.
+
+<img width="1920" height="1080" alt="Captura desde 2026-12-06 04-52-51" src="https://github.com/user-attachments/assets/767101fc-f1ca-40b5-ba1b-afd228c31456" />
+
+<img width="1920" height="1080" alt="Captura desde 2026-12-12 05-08-43" src="https://github.com/user-attachments/assets/16ebd0a8-07ef-484b-bc92-d8b9236e78aa" />
+
+<img width="1920" height="1080" alt="Captura desde 2026-12-13 23-52-15" src="https://github.com/user-attachments/assets/78db0f1d-5cff-46a0-aac2-4224a1444877" />
+
+<img width="1920" height="1080" alt="Captura desde 2026-11-22 11-17-45" src="https://github.com/user-attachments/assets/4a13b9e8-166b-47b8-b3ed-3c0b97efc0b0" />
+
+<img width="1920" height="1080" alt="Captura desde 2026-11-23 01-00-12" src="https://github.com/user-attachments/assets/ad3de68a-cf28-4fe9-ab20-d306464038a4" />
+
+<img width="574" height="981" alt="Captura desde 2026-12-13 17-41-39" src="https://github.com/user-attachments/assets/88d0082a-bcca-4955-87a5-94ae0f1849e8" />
+
+<img width="574" height="981" alt="Captura desde 2026-12-13 17-41-39" src="https://github.com/user-attachments/assets/2539e48d-7ada-45b1-977c-167940f51eb3" />
