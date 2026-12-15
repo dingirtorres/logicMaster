@@ -1,5 +1,26 @@
 # ui_controller.py
-#
+"""
+Prototype snapshot of UIController — Liquidity & Gamma Canvas Mediator.
+
+Scope & Context:
+- Pragmatic prototype snapshot built to get FULL (LiquidityContainer) and
+  LIGHT (LiquidityDistributionCanvas) canvas mediation working cleanly across
+  token switches, Y-range framing (1.5% padding), manual-zoom preservation,
+  and parent-PID sentinel checks.
+- Prioritizes straightforward operational behavior over strict decoupling or
+  exhaustive defensive edge-case handling.
+
+Known Issues in This Snapshot (unfixed in this version):
+- Tight widget coupling in LIGHT mode: `apply_sync_ranges` manipulates
+  `plot_liq.vb`, `vb_book`, and `_last_book_max` directly rather than going
+  through a uniform canvas interface.
+- Input parsing & zoom state transitions: `calculate_y_range` casts values
+  with `float(...)` inline, and `initialize_ranges` / `reset_zoom` force-reset
+  manual zoom state on re-initialization.
+- Abrupt fallback termination: the sentinel (`_check_parent_alive` ->
+  `hard_shutdown` -> `_force_exit`) relies on `os._exit(0)` after TTL expiry,
+  bypassing standard Python cleanup when triggered.
+"""
 # Mediador pasivo entre el MainController (Backend/Data) y el Canvas
 # de liquidez (Vista pasiva).
 #
