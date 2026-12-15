@@ -52,7 +52,9 @@ This module belongs to the `12 A` series (iteration `0T`), from a period when th
   - **V1 transport & allocation trade-offs:** Designed first to validate connectivity and message flow rather than maximize zero-copy throughput; `get_tensor_slice` builds Python lists with padding for `Pipe` transfer, and `_expand_tensor` reallocates via `np.hstack` when new keys arrive.
   - **Early multi-token & lifecycle scope:** V1 focuses on a single active token with multi-token hooks in place, and relies on disciplined ordering across `control_queue`, `stop_event`, and `Pipe` handling.
   - **Engine state coupling:** Relies on `LogicMaster` exposing `active_indicators` metadata, and `reset()` clears the circular tensor without resetting internal engine state.
- ![Uploading Captura desde 2026-12-13 17-41-39.png…]()
+<img width="574" height="981" alt="Captura desde 2026-12-13 17-41-39" src="https://github.com/user-attachments/assets/88d0082a-bcca-4955-87a5-94ae0f1849e8" />
+<img width="574" height="981" alt="Captura desde 2026-12-13 17-41-39" src="https://github.com/user-attachments/assets/2539e48d-7ada-45b1-977c-167940f51eb3" />
+
 
 
 
