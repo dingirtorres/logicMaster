@@ -91,9 +91,3 @@ Beyond the public prototype modules in this repository, the broader LogicMaster 
 <img width="1920" height="1080" alt="Captura desde 2026-12-13 23-52-15" src="https://github.com/user-attachments/assets/78db0f1d-5cff-46a0-aac2-4224a1444877" />
 
 <img width="1920" height="1080" alt="Captura desde 2026-11-22 11-17-45" src="https://github.com/user-attachments/assets/4a13b9e8-166b-47b8-b3ed-3c0b97efc0b0" />
-
-
-
-<img width="574" height="981" alt="Captura desde 2026-12-13 17-41-39" src="https://github.com/user-attachments/assets/88d0082a-bcca-4955-87a5-94ae0f1849e8" />
-
-<img width="574" height="981" alt="Captura desde 2026-12-13 17-41-39" src="https://github.com/user-attachments/assets/2539e48d-7ada-45b1-977c-167940f51eb3" />
